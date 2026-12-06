@@ -2,11 +2,10 @@
   .about__header {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 1.5rem;
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--color-border);
+    text-align: center;
   }
 
   .about__photo {
@@ -28,8 +27,10 @@
     color: var(--color-text-muted);
   }
 
-  .about__body {
-    max-width: min(var(--content-width), 100%);
+  .about__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .social-links {

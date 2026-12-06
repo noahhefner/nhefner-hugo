@@ -10,6 +10,14 @@
     padding-block: 2.5rem 4rem;
   }
 
+  .site-main:has(.about) {
+    display: flex;
+  }
+
+  .site-main:has(.about) > .about {
+    margin: auto;
+  }
+
   .site-header {
     position: sticky;
     top: 0;

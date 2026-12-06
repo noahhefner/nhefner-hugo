@@ -12,7 +12,7 @@ test.describe("about page", () => {
       page.locator('.social-links__link[href^="https://www.linkedin.com/"]'),
     ).toBeVisible();
     await expect(page.locator('.social-links__link[href^="https://github.com/"]')).toBeVisible();
-    await expect(page.locator(".about__body p").first()).toContainText(/\S/);
+    await expect(page.locator(".about__body")).toHaveCount(0);
   });
 
   test("omits every optional element when the profile is empty", async ({ page }) => {
@@ -22,7 +22,7 @@ test.describe("about page", () => {
     await expect(page.locator(".about__photo")).toHaveCount(0);
     await expect(page.locator(".about__bio")).toHaveCount(0);
     await expect(page.locator(".social-links")).toHaveCount(0);
-    await expect(page.locator(".about__body p").first()).toContainText(/\S/);
+    await expect(page.locator(".about__body")).toHaveCount(0);
   });
 
   test("serves the About content at the root only", async ({ page }) => {
