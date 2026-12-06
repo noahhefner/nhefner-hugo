@@ -1,0 +1,53 @@
+{{- /*
+  Resolves an article banner reference and renders an <img> inside a wrapper.
+
+  Lookup order matches the front-matter contract: page resource, assets/ path,
+  then external URL, then static path. Unresolvable references render nothing.
+
+  Context: dict "page" (Page) "class" (wrapper class) "imgClass" "alt" "loading"
+*/ -}}
+{{- $page := .page -}}
+{{- $banner := .banner | default $page.Params.banner -}}
+{{- $class := .class | default "banner" -}}
+{{- $imgClass := .imgClass | default "" -}}
+{{- $alt := .alt | default $page.Title -}}
+{{- $loading := .loading | default "lazy" -}}
+
+{{- with $banner -}}
+  {{- $src := "" -}}
+  {{- $width := 0 -}}
+  {{- $height := 0 -}}
+  {{- $resource := $page.Resources.GetMatch . -}}
+  {{- if not $resource -}}
+    {{- $resource = resources.Get . -}}
+  {{- end -}}
+  {{- with $resource -}}
+    {{- $src = .RelPermalink -}}
+    {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
+      {{- $width = .Width -}}
+      {{- $height = .Height -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if or (hasPrefix . "http://") (hasPrefix . "https://") -}}
+      {{- $src = . -}}
+    {{- else if fileExists (path.Join "static" .) -}}
+      {{- $src = . | relURL -}}
+    {{- else if fileExists (path.Join "assets" .) -}}
+      {{- $src = . | relURL -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- with $src -}}
+  <div class="{{ $class }}">
+    <img
+      class="{{ $imgClass }}"
+      src="{{ . }}"
+      alt="{{ $alt }}"
+      {{- with $width }} width="{{ . }}"{{ end }}
+      {{- with $height }} height="{{ . }}"{{ end }}
+      loading="{{ $loading }}"
+      decoding="async"
+    >
+  </div>
+  {{- end -}}
+{{- end -}}

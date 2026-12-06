@@ -1,0 +1,45 @@
+# Theme-level defaults.
+#
+# Hugo merges this file with the consuming site's configuration; site values win.
+# Consumers using the theme as a module may rely on these defaults directly.
+[pagination]
+  pagerSize = 6
+
+[params]
+  description = ""
+  author = ""
+
+  [params.colors]
+    primary = "#3a9d4a"
+    secondary = "#d2691e"
+    dark = "#1f1f1f"
+
+  [params.layout]
+    contentWidth = "72ch"
+
+  [params.font]
+    family = "Cascadia Code"
+
+  [params.profile]
+    photo = ""
+    bio = ""
+    linkedin = ""
+    github = ""
+
+# Module mounts for consumers that import the theme as a Hugo module.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang | default "en" }}" data-theme="dark">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="site site--{{ .Kind }}{{ with .Section }} site--section-{{ . }}{{ end }}">
+    <a class="skip-link" href="#main">{{ i18n "skipToContent" | default "Skip to content" }}</a>
+    {{ partial "header.html" . }}
+    <main id="main" class="site-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </body>
+</html>

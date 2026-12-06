@@ -1,0 +1,23 @@
+<article class="card">
+  <a class="card__link" href="{{ .RelPermalink }}">
+    {{- with .Params.banner }}
+      {{ partial "banner.html" (dict "page" $ "banner" . "class" "card__media") }}
+    {{- else }}
+      <div class="card__media card__media--placeholder" aria-hidden="true"></div>
+    {{- end }}
+
+    <div class="card__body">
+      <h2 class="card__title">{{ .Title }}</h2>
+
+      {{- with .Params.description }}
+      <p class="card__description">{{ . }}</p>
+      {{- end }}
+
+      {{- if not .Date.IsZero }}
+      <time class="card__date" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{- .Date | time.Format ":date_medium" -}}
+      </time>
+      {{- end }}
+    </div>
+  </a>
+</article>

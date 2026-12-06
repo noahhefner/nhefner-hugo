@@ -1,0 +1,10 @@
+# Overrides the demo profile so the About page omits every optional element.
+[params.profile]
+  photo = ""
+  bio = ""
+  linkedin = ""
+  github = ""
+
+[params.social]
+  linkedin = ""
+  github = ""

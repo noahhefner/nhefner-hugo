@@ -1,0 +1,46 @@
+# English UI strings for the theme.
+
+[skipToContent]
+other = "Skip to content"
+
+[articles]
+other = "Articles"
+
+[about]
+other = "About"
+
+[newer]
+other = "Newer"
+
+[older]
+other = "Older"
+
+[pagination]
+other = "Pagination"
+
+[noArticles]
+other = "No articles yet. Check back soon."
+
+[readArticles]
+other = "Read the articles"
+
+[linkedin]
+other = "LinkedIn"
+
+[github]
+other = "GitHub"
+
+[alertNote]
+other = "Note"
+
+[alertTip]
+other = "Tip"
+
+[alertImportant]
+other = "Important"
+
+[alertWarning]
+other = "Warning"
+
+[alertCaution]
+other = "Caution"

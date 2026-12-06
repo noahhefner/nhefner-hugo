@@ -1,0 +1,88 @@
+{{- /*
+  Responsive image embed with width, alignment, and optional primary border.
+
+  Parameters: src, alt, width (full or integer), align (left/right/center),
+  border (boolean), caption. Resolution order: page resource, assets/, external
+  URL, static path. Missing or unresolvable sources render nothing.
+*/ -}}
+{{- $src := .Get "src" | default "" | string -}}
+{{- $alt := .Get "alt" | default "" | string -}}
+{{- $width := .Get "width" | default "full" | string | lower -}}
+{{- $align := .Get "align" | default "center" | string | lower -}}
+{{- if not (in (slice "left" "right" "center") $align) -}}
+  {{- $align = "center" -}}
+{{- end -}}
+{{- $border := in (slice "true" "1" "yes") (lower (.Get "border" | default "false" | string)) -}}
+{{- $caption := .Get "caption" | default "" | string -}}
+{{- $full := eq $width "full" -}}
+{{- $numeric := findRE `^[0-9]+$` $width -}}
+
+{{- with $src -}}
+  {{- $res := $.Page.Resources.GetMatch . -}}
+  {{- if not $res -}}
+    {{- $res = resources.Get . -}}
+  {{- end -}}
+
+  {{- $isImage := false -}}
+  {{- with $res -}}
+    {{- if eq .MediaType.MainType "image" -}}
+      {{- $isImage = true -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $url := "" -}}
+  {{- $imgWidth := 0 -}}
+  {{- $imgHeight := 0 -}}
+  {{- $srcset := "" -}}
+  {{- $sizes := "" -}}
+
+  {{- if $isImage -}}
+    {{- if ne $res.MediaType.SubType "svg" -}}
+      {{- $base := $res -}}
+      {{- if $numeric -}}
+        {{- $target := int $width -}}
+        {{- if gt $target $res.Width -}}
+          {{- $target = $res.Width -}}
+        {{- end -}}
+        {{- $base = $res.Resize (printf "%dx" $target) -}}
+      {{- else if and $full (gt $res.Width 1200) -}}
+        {{- $base = $res.Resize "1200x" -}}
+      {{- end -}}
+      {{- $url = $base.RelPermalink -}}
+      {{- $imgWidth = $base.Width -}}
+      {{- $imgHeight = $base.Height -}}
+      {{- $doubleWidth := mul $base.Width 2 -}}
+      {{- if le $doubleWidth $res.Width -}}
+        {{- $large := $res.Resize (printf "%dx" $doubleWidth) -}}
+        {{- $srcset = printf "%s %dw, %s %dw" $base.RelPermalink $base.Width $large.RelPermalink $large.Width -}}
+      {{- end -}}
+      {{- $sizes = printf "(max-width: 640px) 100vw, %dpx" $base.Width -}}
+    {{- else -}}
+      {{- $url = $res.RelPermalink -}}
+    {{- end -}}
+  {{- else if or (hasPrefix . "http://") (hasPrefix . "https://") -}}
+    {{- $url = . -}}
+  {{- else if fileExists (path.Join "static" .) -}}
+    {{- $url = . | relURL -}}
+  {{- end -}}
+
+  {{- with $url -}}
+<figure
+  class="image image--{{ $align }}{{ if $border }} image--bordered{{ end }}{{ if $full }} image--full{{ end }}"
+  {{- if and $numeric (not $full) }} style="--image-width: {{ $width }}px"{{ end }}
+>
+  <img
+    src="{{ . }}"
+    alt="{{ $alt }}"
+    {{- with $imgWidth }} width="{{ . }}"{{ end }}
+    {{- with $imgHeight }} height="{{ . }}"{{ end }}
+    loading="lazy"
+    decoding="async"
+    {{- with $srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}
+  >
+  {{- with $caption }}
+  <figcaption class="image__caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
+  {{- end -}}
+{{- end -}}

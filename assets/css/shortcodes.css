@@ -1,0 +1,150 @@
+@layer shortcodes {
+  .alert {
+    margin: 1.5rem 0;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid var(--color-primary);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+  }
+
+  .alert__title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+
+  .alert__title::before {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .alert__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .alert--note {
+    border-left-color: var(--alert-note);
+  }
+
+  .alert--note .alert__title {
+    color: var(--alert-note);
+  }
+
+  .alert--note .alert__title::before {
+    content: "\2139";
+  }
+
+  .alert--tip {
+    border-left-color: var(--alert-tip);
+  }
+
+  .alert--tip .alert__title {
+    color: var(--alert-tip);
+  }
+
+  .alert--tip .alert__title::before {
+    content: "\1f4a1";
+  }
+
+  .alert--important {
+    border-left-color: var(--alert-important);
+  }
+
+  .alert--important .alert__title {
+    color: var(--alert-important);
+  }
+
+  .alert--important .alert__title::before {
+    content: "\2757";
+  }
+
+  .alert--warning {
+    border-left-color: var(--alert-warning);
+  }
+
+  .alert--warning .alert__title {
+    color: var(--alert-warning);
+  }
+
+  .alert--warning .alert__title::before {
+    content: "\26a0";
+  }
+
+  .alert--caution {
+    border-left-color: var(--alert-caution);
+  }
+
+  .alert--caution .alert__title {
+    color: var(--alert-caution);
+  }
+
+  .alert--caution .alert__title::before {
+    content: "\26d4";
+  }
+
+  .image {
+    clear: both;
+    max-width: 100%;
+    margin: 1.75rem 0;
+  }
+
+  .image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .image--full {
+    width: 100%;
+  }
+
+  .image--full img {
+    width: 100%;
+  }
+
+  .image--center {
+    margin-inline: auto;
+  }
+
+  .image:not(.image--full) {
+    width: var(--image-width, 100%);
+  }
+
+  .image--left {
+    float: left;
+    max-width: 50%;
+    margin-right: 1.5rem;
+  }
+
+  .image--right {
+    float: right;
+    max-width: 50%;
+    margin-left: 1.5rem;
+  }
+
+  .image--bordered img {
+    padding: 0.15rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 0.35rem;
+    background: var(--color-surface);
+  }
+
+  .image__caption {
+    margin-top: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  @media (width <= 640px) {
+    .image--left,
+    .image--right {
+      float: none;
+      width: 100%;
+      max-width: 100%;
+      margin-inline: 0;
+    }
+  }
+}

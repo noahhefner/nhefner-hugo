@@ -1,0 +1,30 @@
+{{- $paginator := . -}}
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pagination" aria-label="{{ i18n "pagination" | default "Pagination" }}">
+  {{- with $paginator.Prev }}
+  <a class="pagination__link" href="{{ .URL }}" rel="prev">
+    {{- i18n "newer" | default "Newer" -}}
+  </a>
+  {{- end }}
+
+  <ul class="pagination__pages">
+    {{- range $paginator.Pagers }}
+    <li>
+      <a
+        class="pagination__page{{ if eq .PageNumber $paginator.PageNumber }} is-current{{ end }}"
+        href="{{ .URL }}"
+        {{- if eq .PageNumber $paginator.PageNumber }} aria-current="page"{{ end }}
+      >
+        {{- .PageNumber -}}
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+
+  {{- with $paginator.Next }}
+  <a class="pagination__link" href="{{ .URL }}" rel="next">
+    {{- i18n "older" | default "Older" -}}
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

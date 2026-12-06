@@ -1,0 +1,33 @@
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    --color-primary: #3a9d4a;
+    --color-secondary: #d2691e;
+    --color-dark: #1f1f1f;
+    --content-width: 72ch;
+    --font-family: "Cascadia Code";
+    --font-mono:
+      "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --max-page: 72rem;
+    --radius: 0.75rem;
+    --color-bg: var(--color-dark);
+    --color-surface: #4c4c4c;
+    --color-surface: color-mix(in srgb, var(--color-dark) 80%, white 20%);
+    --color-text: #e4e4e4;
+    --color-text: color-mix(in srgb, white 88%, var(--color-dark) 12%);
+    --color-text-muted: #aeaeae;
+    --color-text-muted: color-mix(in srgb, white 64%, var(--color-dark) 36%);
+    --color-border: #434343;
+    --color-border: color-mix(in srgb, white 16%, var(--color-dark) 84%);
+    --color-link: var(--color-primary);
+    --color-link-hover: var(--color-secondary);
+    --color-focus: var(--color-primary);
+    --alert-note: #4f9cf9;
+    --alert-tip: #2ea043;
+    --alert-important: #a371f7;
+    --alert-warning: #d29922;
+    --alert-caution: #f85149;
+    --shadow: 0 18px 40px rgb(0 0 0 / 35%);
+  }
+}

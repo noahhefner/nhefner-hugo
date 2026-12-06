@@ -1,0 +1,27 @@
+{{- /* GitHub-style alert callout. Unknown types fall back to "note". */ -}}
+{{- $allowed := slice "note" "tip" "important" "warning" "caution" -}}
+{{- $type := .Get "type" | default "note" | string | lower | strings.TrimSpace -}}
+{{- if not (in $allowed $type) -}}
+  {{- $type = "note" -}}
+{{- end -}}
+{{- $labels := dict
+  "note" "Note"
+  "tip" "Tip"
+  "important" "Important"
+  "warning" "Warning"
+  "caution" "Caution"
+-}}
+{{- $labelKeys := dict
+  "note" "alertNote"
+  "tip" "alertTip"
+  "important" "alertImportant"
+  "warning" "alertWarning"
+  "caution" "alertCaution"
+-}}
+{{- $title := .Get "title" | default (i18n (index $labelKeys $type)) | default (index $labels $type) -}}
+<div class="alert alert--{{ $type }}" role="note">
+  <p class="alert__title">{{ $title }}</p>
+  <div class="alert__body">
+    {{- .Inner | markdownify -}}
+  </div>
+</div>

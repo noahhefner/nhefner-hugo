@@ -1,0 +1,22 @@
+# Hugo output
+public/
+exampleSite/public/
+resources/
+.hugo_build.lock
+
+# Node tooling
+node_modules/
+coverage/
+test-results/
+playwright-report/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local environment
+.env
+.env.*

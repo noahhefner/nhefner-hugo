@@ -1,0 +1,13 @@
+public/
+exampleSite/public/
+resources/
+node_modules/
+specs/
+layouts/
+assets/fonts/
+static/fonts/
+*.woff2
+package-lock.json
+*.toml
+.specify/
+.opencode/

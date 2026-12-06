@@ -1,0 +1,13 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{{ if and .IsHome (eq .Title site.Title) }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description | default site.Title }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{ partial "assets.html" . }}
+{{ partial "style-vars.html" . }}
+<link rel="preload" href="{{ "fonts/cascadia-code/CascadiaCode.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
