@@ -32,10 +32,9 @@
     font-size: 0.92rem;
   }
 
-  .bio__text> :last-child {
+  .bio__text > :last-child {
     margin-bottom: 0;
   }
-
 
   .social-links {
     display: flex;
@@ -60,12 +59,12 @@
   }
 
   .social-links__link--github {
-    color: #ffffff;
+    color: #fff;
     background-color: #24292f;
   }
 
   .social-links__link--linkedin {
-    color: #ffffff;
+    color: #fff;
     background-color: #0a66c2;
   }
 
@@ -89,7 +88,6 @@
       transition: none;
     }
   }
-
 
   @media (width <=900px) {
     .bio {

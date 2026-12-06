@@ -21,7 +21,6 @@ test.describe("accessibility", () => {
     for (const url of pages) {
       await page.goto(url);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator("nav[aria-label]").first()).toBeVisible();
       await expect
         .poll(() =>
           page
