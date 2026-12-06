@@ -1,8 +1,8 @@
 # Running the Demo
 
 The repository includes a complete demo site in `exampleSite/`. It exercises every theme feature:
-articles with banners and descriptions, pagination, the About page at the root, alerts, images, and
-the dark-only appearance.
+a combined home page with the author bio and article cards, pagination, articles with banners and
+descriptions, alert and image shortcodes, and the dark-only appearance.
 
 ## Prerequisites
 
@@ -40,14 +40,14 @@ The generated site is written to `exampleSite/public/`.
 
 ## What to check
 
-| Page             | URL                          | Expected                                               |
-| ---------------- | ---------------------------- | ------------------------------------------------------ |
-| About (root)     | `/`                          | Profile photo, bio, LinkedIn, and GitHub links         |
-| Articles, page 1 | `/articles/`                 | Three cards with banner, description, and date         |
-| Articles, page 2 | `/articles/page/2/`          | Remaining cards; pagination controls show page 1 and 2 |
-| Article          | `/articles/getting-started/` | Banner, title, description, date, and prose            |
-| Shortcodes       | `/articles/demo-shortcodes/` | Five alert types and four image variants               |
-| Minimal article  | `/articles/minimal-note/`    | No banner, description, or date; layout stays clean    |
+| Page            | URL                          | Expected                                                |
+| --------------- | ---------------------------- | ------------------------------------------------------- |
+| Home, page 1    | `/`                          | Bio at left; three cards with banner, description, date |
+| Home, page 2    | `/page/2/`                   | Remaining cards; pagination controls show pages 1 and 2 |
+| Section index   | `/articles/`                 | Same combined layout as the home page                   |
+| Article         | `/articles/getting-started/` | Banner, title, description, date, prose, back link      |
+| Shortcodes      | `/articles/demo-shortcodes/` | Five alert types and four image variants                |
+| Minimal article | `/articles/minimal-note/`    | No banner, description, or date; layout stays clean     |
 
 ## Notes
 

@@ -10,14 +10,6 @@
     padding-block: 2.5rem 4rem;
   }
 
-  .site-main:has(.about) {
-    display: flex;
-  }
-
-  .site-main:has(.about) > .about {
-    margin: auto;
-  }
-
   .site-header {
     position: sticky;
     top: 0;
@@ -45,32 +37,10 @@
     color: var(--color-link);
   }
 
-  .site-nav__list {
-    display: flex;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .site-nav__link {
-    color: var(--color-text-muted);
-    text-decoration: none;
-  }
-
-  .site-nav__link:hover,
-  .site-nav__link:focus-visible {
-    color: var(--color-link);
-  }
-
   @media (width <= 640px) {
     .site-header__inner {
       flex-wrap: wrap;
       padding-block: 0.75rem;
-    }
-
-    .site-nav__list {
-      gap: 0.75rem;
     }
   }
 }

@@ -12,6 +12,8 @@ test.describe("article page", () => {
     await expect(page.locator(".article__description")).toContainText("A short tour");
     await expect(page.locator(".article__meta time")).toHaveAttribute("datetime", "2026-11-18");
     await expect(page.locator(".article__body h2").first()).toBeVisible();
+    await expect(page.locator(".article__back")).toHaveAttribute("href", "/");
+    await expect(page.locator(".article__back")).toContainText("Back to articles");
   });
 
   test("omits containers for missing banner, description, and date", async ({ page }) => {

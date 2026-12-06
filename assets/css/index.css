@@ -1,12 +1,18 @@
 @layer index {
-  .index-header {
-    max-width: min(var(--content-width), 100%);
-    margin-bottom: 2rem;
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .home-articles {
+    min-width: 0;
   }
 
   .article-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: 1.5rem;
   }
 
@@ -119,5 +125,11 @@
 
   .empty-state {
     color: var(--color-text-muted);
+  }
+
+  @media (width <= 900px) {
+    .home-layout {
+      grid-template-columns: 1fr;
+    }
   }
 }

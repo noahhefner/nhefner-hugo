@@ -1,5 +1,10 @@
 {{ define "main" }}
 <article class="article container">
+  <a class="article__back" href="{{ site.Home.RelPermalink }}">
+    <span aria-hidden="true">&larr;</span>
+    {{- i18n "backToArticles" | default "Back to articles" -}}
+  </a>
+
   {{ partial "banner.html" (dict "page" . "class" "article__banner" "loading" "eager") }}
 
   <header class="article__header">

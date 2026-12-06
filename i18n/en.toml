@@ -6,9 +6,6 @@ other = "Skip to content"
 [articles]
 other = "Articles"
 
-[about]
-other = "About"
-
 [newer]
 other = "Newer"
 
@@ -21,8 +18,8 @@ other = "Pagination"
 [noArticles]
 other = "No articles yet. Check back soon."
 
-[readArticles]
-other = "Read the articles"
+[backToArticles]
+other = "Back to articles"
 
 [linkedin]
 other = "LinkedIn"

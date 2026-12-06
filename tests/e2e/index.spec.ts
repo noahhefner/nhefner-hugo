@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.describe("article index", () => {
   test("shows cards with banner, description, and date", async ({ page }) => {
-    await page.goto("/articles/");
+    await page.goto("/");
 
     const cards = page.locator(".article-grid .card");
     await expect(cards).toHaveCount(3);
@@ -16,13 +16,13 @@ test.describe("article index", () => {
   });
 
   test("paginates through every article and hides controls on a single page", async ({ page }) => {
-    await page.goto("/articles/");
+    await page.goto("/");
 
     await expect(page.locator(".pagination")).toBeVisible();
     await expect(page.locator(".article-grid .card")).toHaveCount(3);
 
-    await page.locator('.pagination__page[href="/articles/page/2/"]').click();
-    await expect(page).toHaveURL(/\/articles\/page\/2\/$/);
+    await page.locator('.pagination__page[href="/page/2/"]').click();
+    await expect(page).toHaveURL(/\/page\/2\/$/);
     await expect(page.locator(".article-grid .card")).toHaveCount(3);
     await expect(page.locator('.pagination__page[aria-current="page"]')).toHaveText("2");
     await expect(page.locator(".pagination__pages .pagination__page")).toHaveCount(2);

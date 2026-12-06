@@ -1,8 +1,9 @@
 # nhefner-hugo
 
-A dark-first Hugo theme for technical writing. It ships a readable article layout, a paginated
-article index, an About page at the site root, GitHub-style alert shortcodes, and a responsive image
-shortcode. The CSS is vanilla and there is no JavaScript or build step beyond Hugo Pipes.
+A dark-first Hugo theme for technical writing. It ships a combined home page with an author bio and
+a paginated article index, a readable article layout with a back link, GitHub-style alert shortcodes,
+and a responsive image shortcode. The CSS is vanilla and there is no JavaScript or build step beyond
+Hugo Pipes.
 
 ## Requirements
 
@@ -44,6 +45,11 @@ title = "My Tech Blog"
   linkedin = "https://www.linkedin.com/in/example"
   github = "https://github.com/example"
 ```
+
+The home page places the profile bio on the left and the paginated article cards on the right. Put
+the bio in `params.profile.bio` or in the body of `content/_index.md`; `profile.bio` takes precedence
+when both are set. The header contains only the site title, so the home page is the single entry
+point for browsing.
 
 Articles are Markdown pages in `content/articles/`. Page bundles are recommended:
 

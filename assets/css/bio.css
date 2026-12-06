@@ -1,0 +1,99 @@
+@layer bio {
+  .bio {
+    position: sticky;
+    top: 5.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .bio__photo-wrap {
+    margin-bottom: 1.25rem;
+  }
+
+  .bio__photo {
+    width: 8rem;
+    height: 8rem;
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-bg);
+    object-fit: cover;
+  }
+
+  .bio__title {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  .bio__text {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  .bio__text> :last-child {
+    margin-bottom: 0;
+  }
+
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .social-links__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .social-links__link--github {
+    color: #ffffff;
+    background-color: #24292f;
+  }
+
+  .social-links__link--linkedin {
+    color: #ffffff;
+    background-color: #0a66c2;
+  }
+
+  .social-links__link:hover {
+    border-color: white;
+  }
+
+  .social-links__link:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+
+  .social-links__link svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-links__link {
+      transition: none;
+    }
+  }
+
+
+  @media (width <=900px) {
+    .bio {
+      position: static;
+    }
+  }
+}

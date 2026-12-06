@@ -1,4 +1,4 @@
-# Overrides the demo profile so the About page omits every optional element.
+# Overrides the demo profile so the home bio omits every optional element.
 [params.profile]
   photo = ""
   bio = ""

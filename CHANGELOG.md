@@ -7,8 +7,10 @@ All notable changes to this theme are documented here. The format follows
 
 ### Changed
 
-- The About content now renders at the site root; the separate home page and `/about/` route are
-  gone.
+- The home page now combines the author bio on the left with the paginated article cards on the
+  right. The separate About layout and `/about/` route are gone.
+- The header no longer renders About and Articles navigation links; only the site title remains.
+- Article pages now include a back link to the article index.
 - The theme is dark-only. The light appearance, toggle, and appearance scripts were removed.
 - The site footer was removed.
 - The default palette is now forest green (`#3a9d4a`), burnt orange (`#d2691e`), and neutral

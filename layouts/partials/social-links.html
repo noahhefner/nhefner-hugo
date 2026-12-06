@@ -3,19 +3,21 @@
 {{- $linkedin := $profile.linkedin | default $social.linkedin -}}
 {{- $github := $profile.github | default $social.github -}}
 
-{{- $isHTTP := or (hasPrefix $linkedin "https://") (hasPrefix $linkedin "http://") -}}
+{{- $isLinkedIn := or (hasPrefix $linkedin "https://") (hasPrefix $linkedin "http://") -}}
 {{- $isGitHub := or (hasPrefix $github "https://") (hasPrefix $github "http://") -}}
 
-{{- if or (and $linkedin $isHTTP) (and $github $isGitHub) }}
+{{- if or (and $linkedin $isLinkedIn) (and $github $isGitHub) }}
 <nav class="social-links" aria-label="Social links">
-  {{- if and $linkedin $isHTTP }}
-  <a class="social-links__link" href="{{ $linkedin }}" rel="noopener noreferrer" target="_blank">
-    {{- i18n "linkedin" | default "LinkedIn" -}}
+  {{- if and $github $isGitHub }}
+  <a class="social-links__link social-links__link--github" href="{{ $github }}" rel="noopener noreferrer" target="_blank">
+    {{- partial "social-icon.html" "github" -}}
+    <span>{{ i18n "github" | default "GitHub" }}</span>
   </a>
   {{- end }}
-  {{- if and $github $isGitHub }}
-  <a class="social-links__link" href="{{ $github }}" rel="noopener noreferrer" target="_blank">
-    {{- i18n "github" | default "GitHub" -}}
+  {{- if and $linkedin $isLinkedIn }}
+  <a class="social-links__link social-links__link--linkedin" href="{{ $linkedin }}" rel="noopener noreferrer" target="_blank">
+    {{- partial "social-icon.html" "linkedin" -}}
+    <span>{{ i18n "linkedin" | default "LinkedIn" }}</span>
   </a>
   {{- end }}
 </nav>

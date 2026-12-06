@@ -2,7 +2,7 @@
 name = "nhefner-hugo"
 license = "MIT"
 licenselink = "https://github.com/nhefner/nhefner-hugo/blob/main/LICENSE"
-description = "A dark Hugo theme for technical writing with an About root page, alerts, and a flexible image shortcode."
+description = "A dark Hugo theme for technical writing with a bio sidebar, paginated article index, alerts, and a flexible image shortcode."
 homepage = "https://github.com/nhefner/nhefner-hugo"
 demosite = "https://github.com/nhefner/nhefner-hugo/tree/main/exampleSite"
 tags = ["blog", "dark", "responsive", "minimal", "technical"]

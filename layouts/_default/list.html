@@ -1,24 +1,3 @@
 {{ define "main" }}
-<div class="container">
-  <header class="index-header">
-    <h1>{{ .Title }}</h1>
-    {{- with .Content }}
-    <div class="index-intro">{{ . }}</div>
-    {{- end }}
-  </header>
-
-  {{- $paginator := .Paginate .Pages }}
-
-  {{- if $paginator.Pages }}
-  <div class="article-grid">
-    {{- range $paginator.Pages }}
-      {{ partial "article-card.html" . }}
-    {{- end }}
-  </div>
-
-  {{ partial "pagination.html" $paginator }}
-  {{- else }}
-  <p class="empty-state">{{ i18n "noArticles" | default "No articles yet. Check back soon." }}</p>
-  {{- end }}
-</div>
+{{ partial "article-list.html" . }}
 {{ end }}

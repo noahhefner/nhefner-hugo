@@ -39,17 +39,10 @@ locale = "en-US"
   [params.social]
     linkedin = "https://www.linkedin.com/in/example"
     github = "https://github.com/example"
-
-[[menus.main]]
-  name = "Articles"
-  pageRef = "/articles"
-  weight = 10
-
-[[menus.main]]
-  name = "About"
-  pageRef = "/"
-  weight = 20
 ```
+
+The header renders only the site title. The home page combines the bio sidebar with the paginated
+article cards, and each article page links back to that home page.
 
 ## Keys
 
@@ -57,18 +50,18 @@ locale = "en-US"
 | ---------------------------- | ---------- | --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `theme`                      | string     | —               | Build                    | Must resolve to `nhefner-hugo`                                                                          |
 | `locale`                     | string     | `en-US`         | All pages                | Sets the `lang` attribute through Hugo's language settings. `languageCode` is deprecated in Hugo 0.158+ |
-| `pagination.pagerSize`       | integer    | `6`             | Article index            | Number of cards per page                                                                                |
+| `pagination.pagerSize`       | integer    | `6`             | Home and section indexes | Number of cards per page                                                                                |
 | `params.colors.primary`      | CSS color  | `#3a9d4a`       | All pages                | Links, focus rings, active pagination, image borders                                                    |
 | `params.colors.secondary`    | CSS color  | `#d2691e`       | All pages                | Hover accent and warm counterpoint                                                                      |
 | `params.colors.dark`         | CSS color  | `#1f1f1f`       | All pages                | Base background color from which surfaces, borders, and text are derived                                |
-| `params.layout.contentWidth` | CSS length | `72ch`          | Article and About bodies | Clamped so it never causes horizontal scrolling                                                         |
+| `params.layout.contentWidth` | CSS length | `72ch`          | Article bodies           | Clamped so it never causes horizontal scrolling                                                         |
 | `params.font.family`         | string     | `Cascadia Code` | All pages                | Falls back to a monospace stack                                                                         |
-| `params.profile.photo`       | image ref  | unset           | About page               | Page resource, `assets/` path, external URL, or static path                                             |
-| `params.profile.bio`         | Markdown   | unset           | About page               | Omitted when empty                                                                                      |
-| `params.profile.linkedin`    | URL        | unset           | About page               | Only `http(s)` URLs are rendered                                                                        |
-| `params.profile.github`      | URL        | unset           | About page               | Only `http(s)` URLs are rendered                                                                        |
-| `params.social.linkedin`     | URL        | unset           | About page               | Fallback when `profile.linkedin` is unset                                                               |
-| `params.social.github`       | URL        | unset           | About page               | Fallback when `profile.github` is unset                                                                 |
+| `params.profile.photo`       | image ref  | unset           | Home bio                 | Page resource, `assets/` path, external URL, or static path                                             |
+| `params.profile.bio`         | Markdown   | unset           | Home bio                 | Takes precedence over the `content/_index.md` body                                                      |
+| `params.profile.linkedin`    | URL        | unset           | Home bio                 | Only `http(s)` URLs are rendered                                                                        |
+| `params.profile.github`      | URL        | unset           | Home bio                 | Only `http(s)` URLs are rendered                                                                        |
+| `params.social.linkedin`     | URL        | unset           | Home bio                 | Fallback when `profile.linkedin` is unset                                                               |
+| `params.social.github`       | URL        | unset           | Home bio                 | Fallback when `profile.github` is unset                                                                 |
 
 ## Validation rules
 

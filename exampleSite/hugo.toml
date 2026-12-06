@@ -29,16 +29,6 @@ disableKinds = ["taxonomy", "term"]
 
   [params.profile]
     photo = "images/profile.svg"
-    bio = "I write about systems, tooling, and the web. This demo shows the theme's article, index, and About layouts."
+    bio = "I write about systems, tooling, and the web. This demo shows the theme's combined article index and reading layouts."
     linkedin = "https://www.linkedin.com/in/example"
     github = "https://github.com/example"
-
-[[menus.main]]
-  name = "Articles"
-  pageRef = "/articles"
-  weight = 10
-
-[[menus.main]]
-  name = "About"
-  pageRef = "/"
-  weight = 20

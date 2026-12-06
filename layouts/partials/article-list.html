@@ -1,0 +1,30 @@
+{{- /*
+  Renders the combined home/listing layout: the site bio on the left and the
+  paginated article cards on the right.
+
+  Context: the page being rendered (home or a section list page).
+*/ -}}
+{{- $page := . -}}
+{{- $pages := $page.RegularPages -}}
+{{- if $page.IsHome -}}
+  {{- $pages = site.RegularPages -}}
+{{- end -}}
+{{- $paginator := $page.Paginate $pages -}}
+
+<div class="home-layout container">
+  {{ partial "bio.html" $page }}
+
+  <section class="home-articles" aria-label="{{ i18n "articles" | default "Articles" }}">
+    {{- if $paginator.Pages }}
+    <div class="article-grid">
+      {{- range $paginator.Pages }}
+        {{ partial "article-card.html" . }}
+      {{- end }}
+    </div>
+
+    {{ partial "pagination.html" $paginator }}
+    {{- else }}
+    <p class="empty-state">{{ i18n "noArticles" | default "No articles yet. Check back soon." }}</p>
+    {{- end }}
+  </section>
+</div>

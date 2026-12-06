@@ -1,0 +1,27 @@
+{{- /*
+  Renders the site bio shown beside the article list. The profile photo, bio,
+  and social links come from `params.profile`; the home page content is used as
+  the body when no `params.profile.bio` is configured.
+*/ -}}
+{{- $profile := site.Params.profile | default dict -}}
+{{- $home := site.Home -}}
+{{- $bio := "" -}}
+{{- with $profile.bio -}}
+  {{- $bio = . | markdownify -}}
+{{- else -}}
+  {{- $bio = $home.Content -}}
+{{- end -}}
+
+<aside class="bio">
+  {{- with $profile.photo }}
+    {{ partial "banner.html" (dict "page" $home "banner" . "class" "bio__photo-wrap" "imgClass" "bio__photo" "alt" (printf "Portrait of %s" site.Title)) }}
+  {{- end }}
+
+  <h1 class="bio__title">{{ $home.Title | default site.Title }}</h1>
+
+  {{- with $bio }}
+  <div class="bio__text">{{ . }}</div>
+  {{- end }}
+
+  {{ partial "social-links.html" . }}
+</aside>
