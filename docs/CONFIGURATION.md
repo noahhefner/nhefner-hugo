@@ -13,7 +13,7 @@ theme = "nhefner-hugo"
 locale = "en-US"
 
 [pagination]
-  pagerSize = 6
+  pagerSize = 10
 
 [params]
   description = "Field notes on systems, tooling, and the web."
@@ -50,7 +50,7 @@ article cards, and each article page links back to that home page.
 | ---------------------------- | ---------- | --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `theme`                      | string     | —               | Build                    | Must resolve to `nhefner-hugo`                                                                          |
 | `locale`                     | string     | `en-US`         | All pages                | Sets the `lang` attribute through Hugo's language settings. `languageCode` is deprecated in Hugo 0.158+ |
-| `pagination.pagerSize`       | integer    | `6`             | Home and section indexes | Number of cards per page                                                                                |
+| `pagination.pagerSize`       | integer    | `10`            | Home and section indexes | Number of cards per page                                                                                |
 | `params.colors.primary`      | CSS color  | `#3a9d4a`       | All pages                | Links, focus rings, active pagination, image borders                                                    |
 | `params.colors.secondary`    | CSS color  | `#d2691e`       | All pages                | Hover accent and warm counterpoint                                                                      |
 | `params.colors.dark`         | CSS color  | `#1f1f1f`       | All pages                | Base background color from which surfaces, borders, and text are derived                                |

@@ -3,7 +3,7 @@
 # Hugo merges this file with the consuming site's configuration; site values win.
 # Consumers using the theme as a module may rely on these defaults directly.
 [pagination]
-  pagerSize = 6
+  pagerSize = 10
 
 [params]
   description = ""

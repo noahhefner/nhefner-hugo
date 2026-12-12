@@ -12,7 +12,7 @@ theme = "nhefner-hugo"
 locale = "en-US"
 
 [pagination]
-  pagerSize = 6
+  pagerSize = 10
 
 [params]
   [params.colors]
@@ -42,7 +42,7 @@ locale = "en-US"
 | Key | Type | Default | Applies to | Notes |
 |-----|------|---------|------------|-------|
 | `theme` | string | — | Build | Must resolve to this theme (`nhefner-hugo`) |
-| `pagination.pagerSize` | integer | `6` | Article index | Values `< 1` fall back to `6` |
+| `pagination.pagerSize` | integer | `10` | Article index | Values `< 1` fall back to `10` |
 | `params.colors.primary` | CSS color | `#3a9d4a` | All pages | Accent and image border color |
 | `params.colors.secondary` | CSS color | `#d2691e` | All pages | Secondary accent |
 | `params.colors.dark` | CSS color | `#1f1f1f` | All pages | Dark background / text base |

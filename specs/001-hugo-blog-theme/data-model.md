@@ -40,7 +40,7 @@ Owner-controlled theme settings in `hugo.toml`.
 | `params.colors.secondary` | CSS color | theme default | Invalid/empty falls back to default |
 | `params.colors.dark` | CSS color | theme default | Invalid/empty falls back to default |
 | `params.layout.contentWidth` | CSS length | `72ch` | Empty/invalid falls back; clamped to `min(value, 100%)` (FR-027, FR-028) |
-| `pagination.pagerSize` | integer | `6` | Values < 1 fall back to default (FR-007, edge case) |
+| `pagination.pagerSize` | integer | `10` | Values < 1 fall back to default (FR-007, edge case) |
 | `params.font.family` | string | `Cascadia Code` | Fallback monospace stack if unavailable (FR-008) |
 
 **Relationships**:

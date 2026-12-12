@@ -5,6 +5,8 @@ a paginated article index, a readable article layout with a back link, GitHub-st
 and a responsive image shortcode. The CSS is vanilla and there is no JavaScript or build step beyond
 Hugo Pipes.
 
+![The theme's home page with the author bio and article cards](docs/screenshot.png)
+
 ## Requirements
 
 - Hugo **0.128.0** or newer (developed and tested against 0.171.0)
@@ -26,7 +28,7 @@ baseURL = "https://example.com/"
 title = "My Tech Blog"
 
 [pagination]
-  pagerSize = 6
+  pagerSize = 10
 
 [params.colors]
   primary = "#3a9d4a"
@@ -82,6 +84,8 @@ hugo server --source exampleSite
 ```
 
 Open <http://localhost:1313/>. See [docs/DEMO.md](docs/DEMO.md) for details and expected results.
+
+![Animated demo of browsing the home page and an article](docs/demo.gif)
 
 ## Development checks
 
