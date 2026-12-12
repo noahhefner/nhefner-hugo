@@ -7,7 +7,7 @@ shortcode, and CSS-token contracts instead of duplicating them. Implementation c
 ## Prerequisites
 
 - Hugo **0.171.0** or newer (minimum 0.128.0), extended edition recommended.
-- Node.js 20+ **only** for development checks (lint, end-to-end tests). Not required to build,
+- Node.js 24+ **only** for development checks (lint, end-to-end tests). Not required to build,
   run, or evaluate the theme.
 - No Go, database, or CSS/JS framework required.
 

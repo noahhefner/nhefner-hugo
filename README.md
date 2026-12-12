@@ -10,7 +10,8 @@ Hugo Pipes.
 ## Requirements
 
 - Hugo **0.128.0** or newer (developed and tested against 0.171.0)
-- Node.js 20+ only if you want to run the lint and Playwright checks
+- Node.js 24+ only if you want to run the lint and Playwright checks (run `nvm use` to match the
+  provided `.nvmrc`)
 
 ## Install
 

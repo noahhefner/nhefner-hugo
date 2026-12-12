@@ -8,7 +8,7 @@ descriptions, alert and image shortcodes, and the dark-only appearance.
 
 - Hugo **0.128.0** or newer. Check with `hugo version`.
 - No Go installation is required.
-- Node.js is only needed for the automated checks, not for the demo itself.
+- Node.js 24+ is only needed for the automated checks, not for the demo itself.
 
 ## Start the demo
 
